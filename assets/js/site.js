@@ -33,8 +33,50 @@
     });
   });
 
+  // Paper walkthroughs: one step at a time, playing only while visible
+  var still = !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.walk').forEach(function (walk) {
+    var steps = walk.querySelectorAll('section'), bar = document.createElement('div');
+    var wanted = !still, visible = still, current = 0, timer;
+    function button(text, label, action) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = text;
+      if (label) b.setAttribute('aria-label', label);
+      b.addEventListener('click', action);
+      bar.appendChild(b);
+      return b;
+    }
+    function show(i) {
+      current = i % steps.length;
+      steps.forEach(function (step, n) {
+        step.classList.toggle('active', n === current);
+        if (n === current) dots[n].setAttribute('aria-current', 'step'); else dots[n].removeAttribute('aria-current');
+      });
+      run();
+    }
+    function run() {
+      var on = wanted && visible;
+      clearTimeout(timer);
+      walk.classList.toggle('playing', on);
+      play.textContent = wanted ? 'Pause' : 'Play';
+      if (on) timer = setTimeout(function () { show(current + 1); }, 7500);
+    }
+    bar.className = 'walk-bar';
+    var play = button('Pause', '', function () { wanted = !wanted; run(); });
+    var dots = Array.prototype.map.call(steps, function (step, n) {
+      return button(n + 1, 'Step ' + (n + 1) + ': ' + step.querySelector('h2').textContent, function () { show(n); });
+    });
+    walk.insertBefore(bar, walk.querySelector('figcaption'));
+    walk.classList.add('ready');
+    show(0);
+    if (!still) new IntersectionObserver(function (entries) {
+      visible = entries[entries.length - 1].isIntersecting;
+      run();
+    }, { threshold: 0.4 }).observe(walk);
+  });
+
   // Play clips only while visible, and never for people who prefer less motion
-  if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (still) return;
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) entry.target.play().catch(function () {});

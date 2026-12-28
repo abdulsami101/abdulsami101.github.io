@@ -108,6 +108,7 @@ li { margin-bottom: .35rem; }
 .entry h3 a:hover { color: var(--blue); text-decoration-color: currentColor; }
 
 .card { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+article.card { align-items: start; }
 .card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
 
 .answers .specimen { max-width: none; margin-top: .5rem; }
@@ -131,6 +132,50 @@ li { margin-bottom: .35rem; }
 .timeline li:last-child { padding-bottom: 0; }
 .timeline p { margin: .35rem 0 0; }
 .timeline .years { margin: 0; color: var(--blue); font-weight: 600; white-space: nowrap; }
+
+/* Paper walkthroughs. Everything is drawn in its finished state; .playing adds the motion. */
+.walk { max-width: 46rem; margin-bottom: 2.4rem; }
+.walk section + section { margin-top: 2.5rem; }
+.walk.ready .walk-scenes { display: grid; }
+.walk.ready section { grid-area: 1 / 1; margin: 0; visibility: hidden; }
+.walk.ready section.active { visibility: visible; }
+.walk svg { display: block; width: 100%; height: auto; }
+.walk text { fill: #fff; }
+.walk tspan, .walk .solid text { fill: var(--panel); }
+.walk g[transform] > g text { fill: #111; }
+.walk .box { fill: rgba(255, 255, 255, .1); stroke: #fff; stroke-width: 1.5; }
+.walk .solid .box, .walk .solid-fill { fill: #fff; }
+.walk .line { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.walk .faint { stroke-width: 1; opacity: .35; }
+.walk .dash { stroke-dasharray: 5 5; }
+.walk .ring { fill: none; stroke: #c2410c; stroke-width: 3; }
+.walk .bar { fill: #fff; }
+.walk .dim { fill-opacity: .5; }
+.walk .denoise { transform: translateX(-896px); }
+.walk .trace { stroke-dasharray: 1; }
+.walk h2 { margin: 1rem 0 .3rem; font-size: 1.25rem; }
+.walk section p { margin: 0; }
+.walk-bar { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.2rem; }
+.walk-bar button { min-width: 2.4rem; padding: .4rem .7rem; border: 1px solid #fff; border-radius: 4px; background: none; color: #fff; font: inherit; font-size: .92rem; cursor: pointer; }
+.walk-bar button:first-child { min-width: 4.8rem; margin-right: .5rem; }
+.walk-bar button:hover { background: rgba(255, 255, 255, .16); }
+.walk-bar [aria-current] { background: #fff; color: var(--panel); }
+.walk-bar [aria-current]:focus-visible { outline-color: var(--panel); }
+.playing .active .a { animation: walk-in .5s calc(var(--d) * 1s) both; }
+.playing .active .bar { transform-box: fill-box; transform-origin: left; animation: walk-grow .8s calc(var(--d) * 1s) both; }
+.playing .active .denoise { animation: walk-denoise 4.5s .5s steps(7) both; }
+.playing .active .trace { animation: walk-trace 3s .8s both; }
+.playing .active .dash:not(.a) { animation: walk-dash 1s linear infinite; }
+.playing .active .scan { animation: walk-scan 6s steps(1) infinite; }
+@keyframes walk-in { from { opacity: 0; } }
+@keyframes walk-grow { from { transform: scaleX(0); } }
+@keyframes walk-denoise { from { transform: none; } }
+@keyframes walk-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: .6; } }
+@keyframes walk-dash { to { stroke-dashoffset: -10; } }
+@keyframes walk-scan {
+  0% { transform: none; } 12% { transform: translate(20px, 0); } 24% { transform: translate(60px, 20px); } 36% { transform: translate(20px, 40px); }
+  48% { transform: translate(60px, 40px); } 60% { transform: translate(20px, 60px); } 72% { transform: translate(40px, 80px); } 84% { transform: translate(80px, 80px); }
+}
 
 /* Inner pages */
 .page { padding-top: 2.5rem; }
@@ -207,6 +252,8 @@ li { margin-bottom: .35rem; }
   .answers dl { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
   .answers dd { margin-bottom: .5rem; }
   .card img { max-width: 24rem; }
+  .walk-bar button { min-width: 2.1rem; padding: .4rem .55rem; }
+  .walk-bar button:first-child { min-width: 4.2rem; margin-right: .1rem; }
   .flow { flex-direction: column; gap: .3rem; }
   .flow li, .flow li:first-child { margin: 0; padding: .6rem 1rem 1rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - .5rem), 50% 100%, 0 calc(100% - .5rem)); }
   .compare p { font-size: .8rem; }

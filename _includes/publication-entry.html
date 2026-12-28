@@ -1,8 +1,12 @@
 {% assign post = include.post %}
-<article class="entry">
+<article class="entry card">
+  <img src="{{ '/images/' | append: post.visual | append: '.webp' | relative_url }}" alt="" width="640" height="360" loading="lazy">
+  <div>
   <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
   <p>{% include authors.html authors=post.authors %}</p>
   <p class="muted">{{ post.venue }}, {{ post.date | date: "%B %Y" }}</p>
   {% if include.full %}<p>{{ post.excerpt | strip_html }}</p>{% endif %}
-  {% if post.paperurl %}<p><a href="{{ post.paperurl }}" aria-label="Read the paper: {{ post.title | escape }}">Read the paper</a></p>{% endif %}
+  <p class="links"><a href="{{ post.url | relative_url }}" aria-label="See how it works: {{ post.title | escape }}">See how it works</a>
+  {% if post.paperurl %}<a href="{{ post.paperurl }}" aria-label="Read the paper: {{ post.title | escape }}">Read the paper</a>{% endif %}</p>
+  </div>
 </article>
