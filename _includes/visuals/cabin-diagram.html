@@ -1,0 +1,37 @@
+<figure class="specimen cabin" data-scene="0">
+  <div class="cabin-view">
+    <svg viewBox="0 0 400 440" role="img" aria-label="Car cabin seen from above, with two front seats and three back seats">
+      <path class="body" d="M60 20Q200 -8 340 20Q376 32 380 90V350Q376 410 336 424Q200 440 64 424Q24 410 20 350V90Q24 32 60 20Z"/>
+      <path class="body" d="M42 74Q200 40 358 74"/>
+      <g class="seat"><rect x="62" y="128" width="108" height="104" rx="16"/><rect x="230" y="128" width="108" height="104" rx="16"/><rect x="44" y="300" width="98" height="96" rx="14"/><rect x="151" y="300" width="98" height="96" rx="14"/><rect x="258" y="300" width="98" height="96" rx="14"/></g>
+      <circle class="body" cx="116" cy="98" r="27"/>
+      <g class="person">
+        <path data-in="0 2 3" d="M82 186Q74 146 95 112M150 186Q158 146 137 112"/>
+        <path data-in="1" d="M82 186Q74 146 95 112M148 192Q176 186 168 160"/>
+        <ellipse cx="116" cy="190" rx="40" ry="21"/>
+      </g>
+      <path class="belt" d="M88 178L134 207"/>
+      <circle class="head" cx="116" cy="184" r="17"/>
+      <rect data-in="1" class="phone" x="161" y="134" width="15" height="28" rx="3"/>
+      <g data-in="2"><g class="person"><ellipse cx="284" cy="190" rx="40" ry="21"/></g><circle class="head" cx="284" cy="184" r="17"/></g>
+      <g data-in="3"><g class="person"><ellipse cx="307" cy="354" rx="28" ry="15"/></g><path class="belt" d="M288 346L320 366"/><circle class="head" cx="307" cy="350" r="12"/></g>
+      <g class="box">
+        <rect x="56" y="122" width="120" height="116" data-in="0 2 3"/><rect x="56" y="122" width="128" height="116" data-in="1"/>
+        <rect x="153" y="126" width="31" height="44" data-in="1"/><rect x="224" y="122" width="120" height="116" data-in="2"/><rect x="254" y="296" width="106" height="104" data-in="3"/>
+      </g>
+    </svg>
+    <dl aria-live="polite">
+      <dt>Driver</dt><dd>Seatbelt on</dd>
+      <dt>Driver attention</dt><dd data-in="0 2 3">On the road</dd><dd data-in="1"><mark>Using a phone</mark></dd>
+      <dt>Front passenger</dt><dd data-in="0 1 3">Seat empty</dd><dd data-in="2"><mark>Seatbelt off</mark></dd>
+      <dt>Back seats</dt><dd data-in="0 1 2">Empty</dd><dd data-in="3"><mark>Child on board</mark></dd>
+    </dl>
+  </div>
+  <div class="scenes" role="group" aria-label="Choose a situation">
+    <button type="button" data-scene="0" aria-pressed="true">Driver alone</button>
+    <button type="button" data-scene="1" aria-pressed="false">Phone in use</button>
+    <button type="button" data-scene="2" aria-pressed="false">Passenger unbelted</button>
+    <button type="button" data-scene="3" aria-pressed="false">Child in the back</button>
+  </div>
+  <figcaption>An illustration of more situations the system reports. Choose one.</figcaption>
+</figure>

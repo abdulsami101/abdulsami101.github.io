@@ -1,0 +1,1 @@
+<video src="{{ '/assets/media/' | append: include.name | append: '.mp4' | relative_url }}" poster="{{ '/images/' | append: include.name | append: '-poster.jpg' | relative_url }}" width="{{ include.width | default: 960 }}" height="{{ include.height | default: 540 }}" controls muted loop playsinline preload="none" aria-label="{{ include.label }}"></video>

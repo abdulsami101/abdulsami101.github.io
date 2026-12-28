@@ -1,9 +1,8 @@
 {
   "basics": {
     "name": "Abdul Sami",
-    "label": "AI Engineer — Computer Vision, Generative Models, Edge Deployment",
+    "label": "Computer Vision Engineer — In-Cabin Monitoring, Robotaxi Perception, Edge Deployment",
     "email": "abdulsamimahar001@gmail.com",
-    "phone": "+82-10-6772-9532",
     "website": "https://abdulsami101.github.io",
     "summary": "AI Engineer at DeltaX, building perception systems for autonomous driving and in-cabin monitoring, and a researcher in diffusion-based generative modelling. Experienced across the full path from training in PyTorch to quantized models running in real time on embedded automotive hardware, with four peer-reviewed publications in generative image synthesis.",
     "location": {
@@ -29,6 +28,15 @@
       }
     ]
   },
+  "research": [
+    "Object detection and semantic segmentation",
+    "Driver and occupant monitoring",
+    "Efficient inference on edge hardware",
+    "Diffusion models and GANs for image generation",
+    "Few-shot and zero-shot learning",
+    "Multilingual font and glyph synthesis",
+    "Style encoding and transfer"
+  ],
   "work": [
     {
       "name": "DeltaX",
@@ -38,6 +46,10 @@
       "highlights": [
         "Engineering end-to-end computer vision pipelines and post-processing logic for in-cabin monitoring systems (ICMS) in next-generation vehicles.",
         "Building driver and occupant monitoring features: seatbelt compliance, distraction detection (gaze away, phone use, hands off wheel), and occupant classification.",
+        "Training and evaluating a transformer-based detector (RF-DETR) for robotaxi cabins that finds left-behind belongings and dangerous objects, and preparing it for NVIDIA Jetson with ONNX and TensorRT.",
+        "Working on passenger posture recognition for robotaxis, using 17 body keypoints to tell sitting from lying down.",
+        "Building synthetic data pipelines with Segment Anything models (SAM) to create labelled images of rare cabin scenes, such as pets and forgotten items.",
+        "Benchmarking five open vision-language models on in-cabin video and using them to draft annotation labels.",
         "Converting models for embedded deployment with INT8 / FP16 post-training quantization and custom calibration for real-time, low-power inference.",
         "Compiling and benchmarking models along the PyTorch to ONNX to TI TIDL path for TDA4VM and AM6xA-class SoCs."
       ]
@@ -50,9 +62,9 @@
       "summary": " ",
       "highlights": [
         "Conducting advanced research in machine learning and generative modeling, with a focus on diffusion models for image generation and font synthesis.",
-        "Developed a novel few-shot conditional diffusion pipeline for structurally accurate multilingual font generation across Korean, Chinese, and English scripts..",
+        "Developed a novel few-shot conditional diffusion pipeline for structurally accurate multilingual font generation across Korean, Chinese, and English scripts.",
         "Trained and evaluated YOLOv8 models for object detection; supported experiments in image segmentation and classification tasks.",
-        "Contributed to multiple publications: one accepted at an international conference (ICOIN 2025), one journal paper under final review, and another in preparation.",
+        "Co-authored four peer-reviewed publications, three as first author.",
         "Built and fine-tuned models using PyTorch, incorporating VGG-based feature extraction, CLIP embeddings, OpenCV processing, and reference-style input conditioning.",
         "Led dataset preparation, model training, and metric-driven evaluation (SSIM, LPIPS, FID) for font generation and vision-related projects.",
         "Actively collaborated in a fast-paced research environment exploring LLM integration and multimodal generative AI systems."
@@ -66,8 +78,8 @@
       "highlights": [
         "Supporting graduate-level courses in Artificial Intelligence and Deep Learning for Master’s students.",
         "Conducting hands-on coding tutorials and lab sessions focused on neural networks, CNNs, and modern deep learning frameworks (e.g., PyTorch).",
-        "Delivering occasional lectures and assisting with conceptual understanding of key topics in generative models and  applied AI.",
-        "Designing mid-term and final exams, grading assignments, and providing one-on-one academic guidance to students"
+        "Delivering occasional lectures and assisting with conceptual understanding of key topics in generative models and applied AI.",
+        "Designing mid-term and final exams, grading assignments, and providing one-on-one academic guidance to students."
       ]
     }
   ],
@@ -78,6 +90,7 @@
       "startDate": "2023-09",
       "endDate": "2025-08",
       "gpa": "4.16/4.5",
+      "note": "Researcher in the System Software Lab, advised by Prof. Jaeyoung Choi.",
       "location": "Seoul, South Korea"
     },
     {
@@ -86,10 +99,21 @@
       "startDate": "2018-11",
       "endDate": "2022-12",
       "gpa": "3.73/4.0",
+      "note": "Graduated with distinction, among the top 5 students in the department.",
       "location": "Khairpur Mir’s, Pakistan"
     }
   ],
   "projects": [
+    {
+      "name": "ONNX to TI TDA4VM guide",
+      "description": "Public step-by-step guide to compiling and quantizing ONNX models for TI automotive chips.",
+      "keywords": [
+        "ONNX",
+        "TI TIDL",
+        "Quantization"
+      ],
+      "url": "https://github.com/abdulsami101/onnx-to-ti-tda4vm"
+    },
     {
       "name": "DK-Font: Diffusion-Based Multilingual Font Generation",
       "description": "Novel diffusion model with phonetic-aware encoding, multi-reference style learning and iterative correction for high-fidelity font sets.",
@@ -168,6 +192,7 @@
         "Python",
         "Java",
         "C++",
+        "SQL",
         "JavaScript",
         "LaTeX"
       ]
@@ -220,6 +245,17 @@
         "Linux",
         "Colab",
         "Kaggle"
+      ]
+    },
+    {
+      "name": "Edge deployment",
+      "keywords": [
+        "ONNX",
+        "TI TIDL",
+        "TensorRT",
+        "NVIDIA Jetson",
+        "INT8 / FP16 quantization",
+        "TDA4VM and AM6xA SoCs"
       ]
     },
     {
@@ -303,7 +339,7 @@
   "references": [
     {
       "name": "Prof. Jaeyoung Choi",
-      "reference": "Professor & Thesis Advisor, Soongsil University – choi@ssu.ac.kr, +82-10-3311-0684"
+      "reference": "Professor & Thesis Advisor, Soongsil University – choi@ssu.ac.kr"
     },
     {
       "name": "Prof. Jongsun Choi",

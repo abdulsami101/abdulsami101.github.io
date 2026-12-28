@@ -2,27 +2,29 @@
 layout: archive
 title: "Projects"
 permalink: /portfolio/
-author_profile: true
+lead: "Computer vision for vehicles, embedded deployment and earlier research in generative models."
 ---
-
-<link rel="stylesheet" href="{{ '/assets/css/cv-style.css' | relative_url }}">
-
-<p class="lead">Selected research projects and applied work in generative modelling, computer vision, and edge deployment.</p>
-
-<div class="portfolio-grid">
-  {% for post in site.portfolio %}
-    <div class="portfolio-card">
-      <a href="{{ post.url | relative_url }}">
-        {% if post.thumbnail %}
-          <div class="portfolio-thumb">
-            <img src="{{ post.thumbnail | relative_url }}" alt="{{ post.title }}">
-          </div>
-        {% endif %}
-        <div class="portfolio-info">
-          <h3 class="portfolio-title">{{ post.title }}</h3>
-          <p class="portfolio-desc">{{ post.excerpt | strip_html | truncatewords: 30 }}</p>
-        </div>
-      </a>
+{% assign projects = site.portfolio | sort: "order" %}
+{% for post in projects %}{% if post.earlier %}{% continue %}{% endif %}
+<article class="project">
+  <p class="muted">{{ post.context }}</p>
+  <div>
+    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+    <p>{{ post.excerpt | strip_html }}</p>
+    {% if post.visual %}{% capture visual %}visuals/{{ post.visual }}.html{% endcapture %}{% include {{ visual }} full=false %}{% elsif post.steps %}{% include visuals/flow.html steps=post.steps %}{% endif %}
+    {% if post.thumbnail %}<img class="project-image" src="{{ post.thumbnail | relative_url }}" alt="{{ post.thumbnail_alt }}">{% endif %}
+  </div>
+</article>
+{% endfor %}
+<section class="section">
+  <h2>Earlier work</h2>
+  <div>
+    {% for post in projects %}{% if post.earlier %}
+    <div class="entry">
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      <p>{{ post.excerpt | strip_html }}</p>
+      <p class="muted">{{ post.context }}</p>
     </div>
-  {% endfor %}
-</div>
+    {% endif %}{% endfor %}
+  </div>
+</section>

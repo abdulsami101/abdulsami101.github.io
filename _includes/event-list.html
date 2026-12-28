@@ -1,0 +1,10 @@
+{% for post in include.items reversed %}
+<article class="project">
+  <p class="muted">{{ post.date | date: "%B %Y" }}</p>
+  <div>
+    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+    <p class="muted">{{ post.type }}, {{ post.venue }}, {{ post.location }}</p>
+    <p>{{ post.excerpt | strip_html }}</p>
+  </div>
+</article>
+{% endfor %}

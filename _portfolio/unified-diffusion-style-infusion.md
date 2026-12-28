@@ -3,7 +3,8 @@ title: "Unified Diffusion Model with Multi-Scale Style Infusion"
 excerpt: "A single-phase diffusion framework for font generation, combining multi-scale style injection with structure-aware losses across Korean, Chinese, and Latin scripts."
 collection: portfolio
 permalink: /portfolio/unified-diffusion-style-infusion/
-thumbnail: /images/korean.PNG
+context: "Soongsil University"
+order: 8
 ---
 
 This project develops a diffusion-based font generation framework that removes the limitations of two-stage pipelines by unifying training into a single phase. The model learns style representation and structural generation simultaneously, producing more coherent synthesis at lower training cost.

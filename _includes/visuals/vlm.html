@@ -1,0 +1,22 @@
+<figure class="media answers">
+  {% include clip.html name="vlm-smoking" width=960 height=720 label="A passenger on the back seat takes a cigarette from a pack and raises it to their mouth. The face is blurred." %}
+  <div class="specimen">
+  <p>“Is anyone smoking?”</p>
+  <dl>
+    <dt>Person’s label</dt>
+    <dd role="img" aria-label="Yes at seconds 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13; no at the others"><i title="Second 1: no"></i><i title="Second 2: no"></i><i class=yes title="Second 3: yes"></i><i class=yes title="Second 4: yes"></i><i class=yes title="Second 5: yes"></i><i class=yes title="Second 6: yes"></i><i class=yes title="Second 7: yes"></i><i class=yes title="Second 8: yes"></i><i class=yes title="Second 9: yes"></i><i class=yes title="Second 10: yes"></i><i class=yes title="Second 11: yes"></i><i class=yes title="Second 12: yes"></i><i class=yes title="Second 13: yes"></i></dd>
+    <dt>LLaVA-OneVision 7B</dt>
+    <dd role="img" aria-label="Yes at seconds 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13; no at the others"><i title="Second 1: no"></i><i class=yes title="Second 2: yes"></i><i class=yes title="Second 3: yes"></i><i class=yes title="Second 4: yes"></i><i class=yes title="Second 5: yes"></i><i class=yes title="Second 6: yes"></i><i class=yes title="Second 7: yes"></i><i class=yes title="Second 8: yes"></i><i class=yes title="Second 9: yes"></i><i class=yes title="Second 10: yes"></i><i class=yes title="Second 11: yes"></i><i title="Second 12: no"></i><i class=yes title="Second 13: yes"></i></dd>
+    <dt>Qwen2.5-VL 7B</dt>
+    <dd role="img" aria-label="Yes at seconds 4, 5, 6, 7, 8, 9, 10, 11, 12, 13; no at the others"><i title="Second 1: no"></i><i title="Second 2: no"></i><i title="Second 3: no"></i><i class=yes title="Second 4: yes"></i><i class=yes title="Second 5: yes"></i><i class=yes title="Second 6: yes"></i><i class=yes title="Second 7: yes"></i><i class=yes title="Second 8: yes"></i><i class=yes title="Second 9: yes"></i><i class=yes title="Second 10: yes"></i><i class=yes title="Second 11: yes"></i><i class=yes title="Second 12: yes"></i><i class=yes title="Second 13: yes"></i></dd>
+    <dt>Qwen3-VL 8B</dt>
+    <dd role="img" aria-label="Yes at seconds 4, 7, 8, 9, 10, 11, 12, 13; no at the others"><i title="Second 1: no"></i><i title="Second 2: no"></i><i title="Second 3: no"></i><i class=yes title="Second 4: yes"></i><i title="Second 5: no"></i><i title="Second 6: no"></i><i class=yes title="Second 7: yes"></i><i class=yes title="Second 8: yes"></i><i class=yes title="Second 9: yes"></i><i class=yes title="Second 10: yes"></i><i class=yes title="Second 11: yes"></i><i class=yes title="Second 12: yes"></i><i class=yes title="Second 13: yes"></i></dd>
+    <dt>InternVL3.5 8B</dt>
+    <dd role="img" aria-label="Yes at seconds 4, 7, 8, 9, 10, 11, 12, 13; no at the others"><i title="Second 1: no"></i><i title="Second 2: no"></i><i title="Second 3: no"></i><i class=yes title="Second 4: yes"></i><i title="Second 5: no"></i><i title="Second 6: no"></i><i class=yes title="Second 7: yes"></i><i class=yes title="Second 8: yes"></i><i class=yes title="Second 9: yes"></i><i class=yes title="Second 10: yes"></i><i class=yes title="Second 11: yes"></i><i class=yes title="Second 12: yes"></i><i class=yes title="Second 13: yes"></i></dd>
+    <dt>SmolVLM2 2.2B</dt>
+    <dd role="img" aria-label="Yes at seconds 4, 7, 8, 9, 10, 11, 12, 13; no at the others"><i title="Second 1: no"></i><i title="Second 2: no"></i><i title="Second 3: no"></i><i class=yes title="Second 4: yes"></i><i title="Second 5: no"></i><i title="Second 6: no"></i><i class=yes title="Second 7: yes"></i><i class=yes title="Second 8: yes"></i><i class=yes title="Second 9: yes"></i><i class=yes title="Second 10: yes"></i><i class=yes title="Second 11: yes"></i><i class=yes title="Second 12: yes"></i><i class=yes title="Second 13: yes"></i></dd>
+  </dl>
+  <p class="key"><span><i class=yes></i> Yes</span> <span><i></i> No</span> <span>One square per second</span></p>
+  </div>
+  <figcaption>Real answers from five models, one frame per second. Holding a cigarette counts as smoking. The face is blurred.</figcaption>
+</figure>

@@ -1,5 +1,6 @@
 ---
 title: "Positional Component-Guided Hangul Font Image Generation via Deep Semantic Segmentation and Adversarial Style Transfer"
+authors: "Avinash Kumar, Irfanullah Memon, Abdul Sami, Youngwon Jo, Jaeyoung Choi"
 collection: publications
 category: manuscripts
 permalink: /publication/2024-11-22-CKFONT3/
