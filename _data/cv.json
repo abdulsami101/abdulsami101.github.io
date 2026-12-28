@@ -59,9 +59,10 @@
       "position": "Research Assistant",
       "url": "https://ss.ssu.ac.kr/",
       "startDate": "2023-09",
+      "endDate": "2025-08",
       "summary": " ",
       "highlights": [
-        "Conducting advanced research in machine learning and generative modeling, with a focus on diffusion models for image generation and font synthesis.",
+        "Conducted advanced research in machine learning and generative modeling, with a focus on diffusion models for image generation and font synthesis.",
         "Developed a novel few-shot conditional diffusion pipeline for structurally accurate multilingual font generation across Korean, Chinese, and English scripts.",
         "Trained and evaluated YOLOv8 models for object detection; supported experiments in image segmentation and classification tasks.",
         "Co-authored four peer-reviewed publications, three as first author.",
@@ -75,11 +76,12 @@
       "position": "Teaching Assistant - Artificial Intelligence & Deep Learning",
       "url": "https://www.ssu.ac.kr/",
       "startDate": "2024-03",
+      "endDate": "2025",
       "highlights": [
-        "Supporting graduate-level courses in Artificial Intelligence and Deep Learning for Master’s students.",
-        "Conducting hands-on coding tutorials and lab sessions focused on neural networks, CNNs, and modern deep learning frameworks (e.g., PyTorch).",
-        "Delivering occasional lectures and assisting with conceptual understanding of key topics in generative models and applied AI.",
-        "Designing mid-term and final exams, grading assignments, and providing one-on-one academic guidance to students."
+        "Supported graduate-level courses in Artificial Intelligence and Deep Learning for Master’s students.",
+        "Conducted hands-on coding tutorials and lab sessions focused on neural networks, CNNs, and modern deep learning frameworks (e.g., PyTorch).",
+        "Delivered occasional lectures and assisted with conceptual understanding of key topics in generative models and applied AI.",
+        "Designed mid-term and final exams, graded assignments, and provided one-on-one academic guidance to students."
       ]
     }
   ],
