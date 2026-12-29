@@ -1,14 +1,16 @@
 ---
 title: "Face recognition attendance system"
-excerpt: "A desktop application that recognizes students in live video and records their attendance automatically."
+excerpt: "Recognizes students in live video and records their attendance."
 collection: portfolio
 permalink: /portfolio/face-recognition-attendance/
 context: "Mehran University, 2022"
 tools: "Python, OpenCV, SQLite"
 repo: "https://github.com/abdulsami101/Face-recognition-"
-order: 6
-earlier: true
+order: 10
 steps: ["Live video", "Find faces", "Match to a student", "Record attendance"]
+problem: "Taking attendance by hand is slow."
+built: "A desktop application that recognizes students in live video and records their attendance in a database."
+card: "/images/card-face.webp"
 ---
 
-My undergraduate final-year project. The application recognizes student faces in live video and marks attendance automatically, with an interface for registering faces, verifying them and tracking attendance. Records are stored in a database.
+This was my undergraduate final-year project. The interface also covers registering faces, verifying them and tracking attendance.

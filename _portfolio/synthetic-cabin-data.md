@@ -1,6 +1,6 @@
 ---
 title: "Synthetic data for rare cabin scenes"
-excerpt: "A pipeline that creates labelled training images of things that are hard to film in a real car, such as pets, forgotten belongings and dangerous objects."
+excerpt: "Creates labelled training images of things that are hard to film, such as pets and dangerous objects."
 collection: portfolio
 permalink: /portfolio/synthetic-cabin-data/
 context: "DeltaX, 2026"
@@ -8,8 +8,17 @@ tools: "Python, PyTorch, Segment Anything models (SAM)"
 order: 3
 visual: synthetic
 card: /images/synthetic-data-card.jpg
+problem: "Some scenes a cabin camera must recognize are rare or impractical to record."
+built: "A pipeline that cuts objects out of existing photos and places them into images of car interiors, with the labels made at the same time."
+result: "Training images of cats and dogs, left-behind items, litter and dangerous objects, which support the in-cabin and robotaxi projects."
+steps: ["Existing photos", "Cut out objects", "Place in a car interior", "Labelled image"]
+inline_visuals: true
 ---
 
-Some of the scenes a cabin camera must recognize are rare or impractical to record. This pipeline builds them instead: it cuts objects out of existing photos with Segment Anything and places them into images of car interiors, producing the labels at the same time.
+{% include visuals/synthetic.html %}
 
-I have used it to generate training images of cats and dogs, left-behind items, litter and dangerous objects, which support the in-cabin monitoring and robotaxi projects.
+## How it works
+
+{% include visuals/flow.html steps=page.steps %}
+
+Segment Anything cuts out each object. Because the pipeline decides where the object goes, it already knows the correct box and name, so nobody has to label the image by hand.

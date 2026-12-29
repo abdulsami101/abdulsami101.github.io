@@ -1,14 +1,15 @@
 ---
 title: "Hangul classifier"
-excerpt: "A convolutional network based on AlexNet that classifies Hangul across diverse font styles with over 95% test accuracy."
+excerpt: "Recognizes Hangul characters across many font styles."
 collection: portfolio
 permalink: /portfolio/hangul-classifier/
 context: "2023"
 tools: "Python, PyTorch, AlexNet, torchvision"
 repo: "https://github.com/abdulsami101/Hangul-Classifier"
 order: 9
-earlier: true
 steps: ["Hangul image", "AlexNet layers", "Predicted class"]
+problem: "The same Hangul character can look very different from one font to another."
+built: "A custom AlexNet in PyTorch, with training, evaluation and prediction on single images."
+result: "Over 95% accuracy on the test set."
+card: "/images/card-hangul.webp"
 ---
-
-An image classifier for Hangul in diverse font styles, built on a custom AlexNet architecture in PyTorch. The project covers training, evaluation and real-time prediction on single images, and reached over 95% accuracy on the test set.

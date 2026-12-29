@@ -6,7 +6,13 @@ layout: default
     <h1>{{ page.title }}</h1>
     {% if page.authors %}<p>{% include authors.html authors=page.authors %}</p>{% endif %}
     {% if page.venue %}<p class="muted">{% if page.type %}{{ page.type }}, {% endif %}{{ page.venue }}{% if page.location %}, {{ page.location }}{% endif %}, {{ page.date | date: "%B %Y" }}</p>{% endif %}
-    {% if page.tools %}<p class="muted">{{ page.tools }}</p>{% endif %}
+    {% if page.context %}<p class="muted">{{ page.context }}</p>{% endif %}
+    {% if page.problem %}<dl class="summary">
+      <dt>Problem</dt><dd>{{ page.problem }}</dd>
+      <dt>What I built</dt><dd>{{ page.built }}</dd>
+      {% if page.result %}<dt>Result</dt><dd>{{ page.result }}</dd>{% endif %}
+      {% if page.tools %}<dt>Tools</dt><dd>{{ page.tools }}</dd>{% endif %}
+    </dl>{% endif %}
   </header>
   {% unless page.inline_visuals %}<div class="visuals">{% if page.visual %}{% capture visual %}visuals/{{ page.visual }}.html{% endcapture %}{% include {{ visual }} full=true %}{% elsif page.steps %}{% include visuals/flow.html steps=page.steps %}{% endif %}</div>{% endunless %}
   <div class="prose">
