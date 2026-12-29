@@ -4,7 +4,7 @@
     <img class="portrait" src="{{ '/images/sami-portrait.jpg' | relative_url }}" alt="Portrait of Abdul Sami" width="320" height="320">
     <h1>Abdul Sami</h1>
     <p class="intro">I am a computer vision engineer at DeltaX in Seoul. I build the systems that let cars and robotaxis understand what is happening inside the cabin, in real time on embedded hardware.</p>
-    <p>I am looking for a PhD position starting Fall 2027 in computer vision.</p>
+    {% unless page.lang == "ko" %}<p>I am looking for a PhD position starting Fall 2027 in computer vision.</p>{% endunless %}
     <p class="actions">
       <a class="button solid" href="mailto:{{ site.author.email }}">Email me</a>
       <a class="button" href="{{ '/cv-json/' | relative_url }}">View CV</a>
