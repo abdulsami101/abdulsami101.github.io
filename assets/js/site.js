@@ -33,6 +33,30 @@
     });
   });
 
+  // Dashboard tour: ring the panel that matters now, and jump to a feature on request
+  document.querySelectorAll('.tour').forEach(function (tour) {
+    var video = tour.querySelector('video'), ring = tour.querySelector('.tour-ring'), view = tour.querySelector('.tour-view');
+    var buttons = Array.prototype.slice.call(tour.querySelectorAll('button')), active;
+    function mark() {
+      var next = buttons.filter(function (b) { return b.dataset.t <= video.currentTime + 0.05; }).pop();
+      if (next === active) return;
+      if (active) active.removeAttribute('aria-current');
+      active = next;
+      active.setAttribute('aria-current', 'true');
+      var box = active.dataset.box.split(' ');
+      ['left', 'top', 'width', 'height'].forEach(function (side, i) { ring.style[side] = box[i] + '%'; });
+      ring.hidden = false;
+      // On small screens the dashboard is wider than the page, so bring the panel into view
+      view.scrollLeft = (+box[0] + box[2] / 2) / 100 * view.scrollWidth - view.clientWidth / 2;
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { video.currentTime = b.dataset.t; video.play().catch(function () {}); mark(); });
+    });
+    video.addEventListener('timeupdate', mark);
+    video.addEventListener('seeked', mark);
+    mark();
+  });
+
   // Paper walkthroughs: one step at a time, playing only while visible
   var still = !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.walk').forEach(function (walk) {

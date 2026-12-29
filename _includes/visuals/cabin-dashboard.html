@@ -1,0 +1,18 @@
+<figure class="media tour">
+  <div class="tour-view" tabindex="0" role="group" aria-label="Dashboard recording">
+    <div>
+      {% include clip.html name="cabin-dashboard" width=1400 height=768 label="Recording of the full monitoring dashboard, with panels for drowsiness, distraction, gaze, body keypoints, head pose, seatbelts, children, hands on the wheel, phone use, behavior and pets." %}
+      <span class="tour-ring" hidden></span>
+    </div>
+  </div>
+  <ol>
+    <li><button type="button" data-t="0" data-box="0.9 5.4 29.1 29.5">Drowsiness</button> The eyes stay closed, the sleep timer fills and a warning tells the driver to rest.</li>
+    <li><button type="button" data-t="6" data-box="18.6 80.5 17.2 17.2">Phone use</button> A call is recognized, separately from typing on the phone.</li>
+    <li><button type="button" data-t="10.48" data-box="36.8 80.5 32.5 17.2">Behavior</button> Eating is recognized here. Drinking and smoking have their own lights.</li>
+    <li><button type="button" data-t="14.48" data-box="0.9 80.5 16.6 17.2">Hands on wheel</button> The light stays on while a hand holds the wheel.</li>
+    <li><button type="button" data-t="18.96" data-box="70.3 5.4 29.1 37.5">Seatbelt</button> The driver's belt changes from off to on.</li>
+    <li><button type="button" data-t="23.96" data-box="31.1 5.4 38.2 38.2">Body keypoints</button> The skeleton shows a passenger leaning too far back.</li>
+    <li><button type="button" data-t="28.44" data-box="70.3 5.4 29.1 37.5">Every seat</button> Five people are found, and the front passenger's belt is on.</li>
+  </ol>
+  <figcaption>Real recordings, shortened. Choose a feature to jump to it. The dashboard also has panels for children, child seats and pets, which are not triggered in these recordings. Faces in the last scene are blurred.</figcaption>
+</figure>

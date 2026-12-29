@@ -16,6 +16,12 @@ A car can only protect the people inside if it knows who is there and what they 
 
 {% include visuals/flow.html steps=page.steps %}
 
+## The full system
+
+Everything the system knows about the cabin comes together on one live dashboard: how alert the driver is, where they look, what they are doing, and who sits in each seat.
+
+{% include visuals/cabin-dashboard.html %}
+
 ## Watching the driver
 
 The system checks the seatbelt, whether a hand is on the wheel, whether a phone is in use and whether the driver is looking away. The camera is infrared, so it also works in the dark.
