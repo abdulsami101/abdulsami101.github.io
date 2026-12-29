@@ -1,11 +1,15 @@
+{% assign en_url = page.url %}{% if page.lang == "ko" %}{% assign en_url = page.url | remove_first: "/ko" %}{% endif %}
+{% assign ko_url = en_url | prepend: "/ko" %}{% if page.english_only %}{% assign ko_url = "/ko/" %}{% endif %}
 <header class="site-header">
   <div class="wrap">
     <a class="site-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
     <nav aria-label="Main">
       {% for link in site.data.navigation.main %}
-        <a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        <a href="{{ link.url | relative_url }}"{% if en_url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
       {% endfor %}
     </nav>
+    <a class="lang" lang="ko" hreflang="ko" href="{{ ko_url | relative_url }}">한국어</a>
+    <a class="lang" lang="en" hreflang="en" href='{{ en_url | relative_url }}'>English</a>
     <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
     </button>

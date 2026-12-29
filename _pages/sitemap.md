@@ -1,4 +1,5 @@
 ---
+english_only: true
 layout: archive
 title: "Sitemap"
 permalink: /sitemap/
@@ -11,7 +12,7 @@ Every page and entry on this site. An [XML version]({{ base_path }}/sitemap.xml)
 <h2>Pages</h2>
 <ul>
 {% for post in site.pages %}
-{% if post.title and post.sitemap != false %}
+{% if post.lang != "ko" and post.title and post.sitemap != false %}
 <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
 {% endif %}
 {% endfor %}

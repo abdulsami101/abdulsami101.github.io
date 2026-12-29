@@ -1,0 +1,14 @@
+{% if page.source %}
+  {% assign doc = site.documents | where: "url", page.source | first %}
+  {% assign from = 'href="' | append: site.url | append: page.source %}
+  {% assign to = 'href="' | append: site.url | append: page.url %}
+  {% assign html = doc.output | replace: from, to %}
+  {% assign from = 'content="' | append: site.url | append: page.source %}
+  {% assign to = 'content="' | append: site.url | append: page.url %}
+  {% assign html = html | replace: from, to %}
+{% else %}{% assign html = content %}{% endif %}
+{% for pair in site.data.ko %}{% assign html = html | replace: pair.en, pair.ko %}{% endfor %}
+{% comment %} Keep visitors on the Korean pages. Links to the English version use single quotes, so they are not changed. {% endcomment %}
+{% assign projects = 'href="' | append: site.url | append: '/portfolio/' %}
+{% assign ko_projects = 'href="' | append: site.url | append: '/ko/portfolio/' %}
+{{ html | replace: 'href="/', 'href="/ko/' | replace: 'href="/ko/ko/', 'href="/ko/' | replace: 'href="/ko/assets/', 'href="/assets/' | replace: 'href="/ko/images/', 'href="/images/' | replace: 'href="/ko/feed.xml', 'href="/feed.xml' | replace: 'href="/ko/sitemap/', 'href="/sitemap/' | replace: '/images/card-', '/images/ko/card-' | replace: '/images/walk-', '/images/ko/walk-' | replace: projects, ko_projects | replace: '<html lang="en"', '<html lang="ko"' | replace: 'content="en-US"', 'content="ko-KR"' }}

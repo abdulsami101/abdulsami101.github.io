@@ -1,5 +1,5 @@
 (function () {
-  var root = document.documentElement;
+  var root = document.documentElement, ko = root.lang === 'ko';
   var toggle = document.querySelector('.theme-toggle');
   function sync() { toggle.setAttribute('aria-pressed', root.dataset.theme === 'dark'); }
   sync();
@@ -82,13 +82,13 @@
       var on = wanted && visible;
       clearTimeout(timer);
       walk.classList.toggle('playing', on);
-      play.textContent = wanted ? 'Pause' : 'Play';
+      play.textContent = wanted ? (ko ? '일시정지' : 'Pause') : (ko ? '재생' : 'Play');
       if (on) timer = setTimeout(function () { show(current + 1); }, 7500);
     }
     bar.className = 'walk-bar';
-    var play = button('Pause', '', function () { wanted = !wanted; run(); });
+    var play = button(ko ? '일시정지' : 'Pause', '', function () { wanted = !wanted; run(); });
     var dots = Array.prototype.map.call(steps, function (step, n) {
-      return button(n + 1, 'Step ' + (n + 1) + ': ' + step.querySelector('h2').textContent, function () { show(n); });
+      return button(n + 1, (ko ? (n + 1) + '단계: ' : 'Step ' + (n + 1) + ': ') + step.querySelector('h2').textContent, function () { show(n); });
     });
     walk.insertBefore(bar, walk.querySelector('figcaption'));
     walk.classList.add('ready');

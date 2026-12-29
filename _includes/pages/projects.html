@@ -1,0 +1,7 @@
+{% assign projects = site.portfolio | sort: "order" %}
+{% assign work = projects | where_exp: "item", "item.context contains 'DeltaX'" %}
+{% assign other = projects | where_exp: "item", "item.order > 4" %}
+<h2>Work at DeltaX</h2>
+<ul class="grid">{% for post in work %}{% include project-card.html %}{% endfor %}</ul>
+<h2>Open guide, research and earlier work</h2>
+<ul class="grid small">{% for post in other %}{% include project-card.html %}{% endfor %}</ul>

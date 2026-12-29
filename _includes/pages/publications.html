@@ -1,0 +1,12 @@
+{% assign pubs = site.publications | sort: "date" | reverse %}
+{% for category in site.publication_category %}
+  {% assign entries = pubs | where: "category", category[0] %}
+  {% if entries.size > 0 %}
+  <section class="section">
+    <h2>{{ category[1].title }}</h2>
+    <div>
+      {% for post in entries %}{% include publication-entry.html post=post full=true %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+{% endfor %}

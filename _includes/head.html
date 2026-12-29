@@ -2,6 +2,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% include seo.html %}
+{% unless page.english_only %}{% assign en_url = page.url %}{% if page.lang == "ko" %}{% assign en_url = page.url | remove_first: "/ko" %}{% endif %}
+<link rel="alternate" hreflang="en" href='{{ site.url }}{{ en_url }}'>
+<link rel="alternate" hreflang="ko" href='{{ site.url }}/ko{{ en_url }}'>{% endunless %}
 <link href="{{ '/feed.xml' | relative_url }}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
 <script>
   document.documentElement.className = 'js';

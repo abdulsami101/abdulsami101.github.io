@@ -1,0 +1,5 @@
+---
+layout: compress
+---
+{% comment %} Korean pages reuse the English HTML. A page with "source" copies that entry; _data/ko.yml holds the wording. {% endcomment %}
+{% if page.lang == "ko" %}{% include ko.html %}{% else %}{{ content }}{% endif %}
