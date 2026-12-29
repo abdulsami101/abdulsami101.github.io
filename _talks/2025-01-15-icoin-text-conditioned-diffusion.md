@@ -1,7 +1,7 @@
 ---
 title: "Text-Conditioned Diffusion Model for High-Fidelity Korean Font Generation"
 collection: talks
-type: "Conference proceedings talk"
+type: "Conference poster"
 permalink: /talks/2025-01-15-icoin-text-conditioned-diffusion/
 venue: "International Conference on Information Networking (ICOIN) 2025"
 date: 2025-01-15
