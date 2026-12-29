@@ -16,7 +16,7 @@ card: "/images/walk-dk.webp"
 
 ## How it works
 
-- Few-shot generation of unseen characters from 3–5 reference glyphs.
+- One-shot generation of unseen characters from a single reference glyph.
 - Multi-scale style injection combined with CLIP-guided perceptual loss.
 - Structural consistency enforced through a Sobel-edge loss.
 

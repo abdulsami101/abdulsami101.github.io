@@ -29,13 +29,10 @@
     ]
   },
   "research": [
-    "Object detection and semantic segmentation",
-    "Driver and occupant monitoring",
-    "Efficient inference on edge hardware",
-    "Diffusion models and GANs for image generation",
-    "Few-shot and zero-shot learning",
-    "Multilingual font and glyph synthesis",
-    "Style encoding and transfer"
+    "Generative training data for rare events",
+    "Vision-language models for safety",
+    "Efficient deployment on vehicle hardware",
+    "Driver and passenger monitoring"
   ],
   "work": [
     {
@@ -118,13 +115,13 @@
     },
     {
       "name": "DK-Font: Diffusion-Based Multilingual Font Generation",
-      "description": "Novel diffusion model with phonetic-aware encoding, multi-reference style learning and iterative correction for high-fidelity font sets.",
+      "description": "Novel diffusion model with phonetic-aware encoding, one-shot style transfer and iterative correction for high-fidelity font sets.",
       "keywords": [
         "Diffusion Models",
         "U-Net",
         "ResNet",
         "VGG",
-        "Few-Shot Learning"
+        "One-Shot Learning"
       ],
       "startDate": "2024-02",
       "url": "https://github.com/abdulsami101"
