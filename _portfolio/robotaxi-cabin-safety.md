@@ -14,7 +14,7 @@ problem: "A robotaxi has no driver to notice a weapon, a forgotten bag or a pass
 built: "A detector for people and objects, and a way to tell sitting from lying down using 17 body points."
 ---
 
-{% include visuals/robotaxi.html %}
+{% include visuals/robotaxi-dashboard.html %}
 
 ## How it works
 
@@ -38,6 +38,8 @@ Test recordings repeat the same people, seats and objects. If near-identical rec
 ## More examples
 
 ### Dangerous objects
+
+{% include visuals/robotaxi.html %}
 
 <figure class="media">
   {% include clip.html name="robotaxi-hammer" width=960 height=540 label="A passenger on the back seat holds up a hammer. The detector draws a red box labelled hammer around it." %}

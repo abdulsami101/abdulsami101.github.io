@@ -222,7 +222,7 @@ article.card { align-items: start; }
 .tour-view { overflow-x: auto; border-radius: 6px; border: 1px solid var(--line); }
 .tour-view > div { position: relative; }
 .tour-view video { border-radius: 0; }
-.tour-ring { position: absolute; border: 3px solid var(--panel); border-radius: 8px; pointer-events: none; transition: all .35s; }
+.tour-ring { position: absolute; border: 3px solid var(--panel); box-shadow: 0 0 0 2px #fff; border-radius: 8px; pointer-events: none; transition: all .35s; }
 @media (prefers-reduced-motion: reduce) { .tour-ring { transition: none; } }
 .tour ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .3rem 1.5rem; margin: 1rem 0; padding: 0; list-style: none; font-size: .88rem; }
 .tour li { margin: 0; padding: .5rem 0; line-height: 1.45; }
