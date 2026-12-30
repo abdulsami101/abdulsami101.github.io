@@ -8,6 +8,7 @@ tools: "Python, PyTorch, Segment Anything models (SAM)"
 order: 3
 visual: synthetic
 card: /images/synthetic-data-card.jpg
+card_clip: /assets/media/synthetic-data.mp4
 problem: "Some scenes a cabin camera must recognize are rare or impractical to record."
 built: "A pipeline that cuts objects out of existing photos and places them into images of car interiors, with the labels made at the same time."
 result: "Training images of cats and dogs, left-behind items, litter and dangerous objects, which support the in-cabin and robotaxi projects."

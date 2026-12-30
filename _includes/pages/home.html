@@ -41,7 +41,7 @@
     {% assign work = site.portfolio | where_exp: "item", "item.context contains 'DeltaX'" | sort: "order" %}
     {% for post in work %}
     <div class="entry card">
-      <img src="{{ post.card | relative_url }}" alt="" width="320" height="180" loading="lazy">
+      <img src="{{ post.card | relative_url }}"{% if post.card_clip %} data-clip="{{ post.card_clip | relative_url }}"{% endif %} alt="" width="320" height="180" loading="lazy">
       <div>
         <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
         <p>{{ post.excerpt | strip_html }}</p>

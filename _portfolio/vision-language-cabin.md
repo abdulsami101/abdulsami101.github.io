@@ -7,6 +7,7 @@ context: "DeltaX, 2026"
 tools: "PyTorch, Hugging Face Transformers, Qwen-VL, InternVL, LLaVA-OneVision, SmolVLM"
 order: 4
 card: /images/vlm-smoking-poster.jpg
+card_clip: /assets/media/vlm-smoking.mp4
 steps: ["Cabin video", "Short windows", "Model describes each one", "Draft labels", "Human check"]
 visual: vlm
 inline_visuals: true

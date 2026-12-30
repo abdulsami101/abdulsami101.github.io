@@ -1,5 +1,5 @@
 <li>
-  <img src="{{ post.card | relative_url }}" alt="" width="640" height="360">
+  <img src="{{ post.card | relative_url }}"{% if post.card_clip %} data-clip="{{ post.card_clip | relative_url }}"{% endif %} alt="" width="640" height="360">
   <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
   <p>{{ post.excerpt }}</p>
   <p class="muted">{{ post.context }}</p>

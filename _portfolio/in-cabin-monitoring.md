@@ -10,6 +10,7 @@ visual: cabin
 steps: ["Cabin camera", "Detector", "Status logic", "Live alerts"]
 inline_visuals: true
 card: /images/cabin-driver-poster.jpg
+card_clip: /assets/media/cabin-driver.mp4
 problem: "A car can only protect the people inside if it knows who is there and what they are doing."
 built: "Detectors for the cabin camera, the logic that turns detections into seat and driver states, and versions that run on automotive chips."
 ---

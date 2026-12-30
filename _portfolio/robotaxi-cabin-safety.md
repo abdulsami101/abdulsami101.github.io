@@ -10,6 +10,7 @@ visual: robotaxi
 steps: ["Two cabin cameras", "Find people and objects", "Find body points", "Live status"]
 inline_visuals: true
 card: /images/robotaxi-hammer-poster.jpg
+card_clip: /assets/media/robotaxi-hammer.mp4
 problem: "A robotaxi has no driver to notice a weapon, a forgotten bag or a passenger who has collapsed."
 built: "A detector for people and objects, and a way to tell sitting from lying down using 17 body points."
 ---

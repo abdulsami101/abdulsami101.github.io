@@ -113,7 +113,7 @@ html:lang(ko) body { word-break: keep-all; overflow-wrap: break-word; }
 .entry h3 a { color: var(--ink); text-decoration-color: var(--line); }
 .entry h3 a:hover { color: var(--blue); text-decoration-color: currentColor; }
 
-.card { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+.card { position: relative; display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; align-items: center; }
 article.card { align-items: start; }
 .card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
 
@@ -203,6 +203,8 @@ article.card { align-items: start; }
 .grid.small { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid li { position: relative; margin: 0; }
 .grid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
+.preview { position: absolute; object-fit: cover; border-radius: 6px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.preview.on { opacity: 1; }
 .grid h3 { margin-top: .8rem; }
 .grid h3 a { color: var(--ink); text-decoration-color: transparent; }
 .grid h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 6px; }

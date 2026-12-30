@@ -116,6 +116,30 @@
 
   // Play clips only while visible, and never for people who prefer less motion
   if (still) return;
+
+  // Project cards play their clip over the image on mouse hover or keyboard focus. Nothing loads before that.
+  document.querySelectorAll('img[data-clip]').forEach(function (img) {
+    var card = img.parentNode, video;
+    function play() {
+      if (!video) {
+        video = document.createElement('video');
+        video.className = 'preview';
+        video.muted = video.loop = video.playsInline = true;
+        video.setAttribute('aria-hidden', 'true');
+        video.src = img.dataset.clip;
+        card.appendChild(video);
+      }
+      ['Left', 'Top', 'Width', 'Height'].forEach(function (side) { video.style[side.toLowerCase()] = img['offset' + side] + 'px'; });
+      video.currentTime = 0;
+      video.play().then(function () { video.classList.add('on'); }, function () {});
+    }
+    function stop() { if (video) { video.pause(); video.classList.remove('on'); } }
+    card.addEventListener('pointerenter', function (event) { if (event.pointerType === 'mouse') play(); });
+    card.addEventListener('pointerleave', stop);
+    card.addEventListener('focusin', function (event) { if (event.target.matches(':focus-visible')) play(); });
+    card.addEventListener('focusout', stop);
+  });
+
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) entry.target.play().catch(function () {});
