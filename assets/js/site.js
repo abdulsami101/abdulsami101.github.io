@@ -10,6 +10,21 @@
     sync();
   });
 
+  // GA4 events. The email address is never sent: Google forbids personal data in Analytics.
+  function track(name, params) { if (window.gtag) gtag('event', name, params); }
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('a[href]:not(.lang):not(.skip)'), project;
+    if (!link) return;
+    if (link.protocol === 'mailto:') track('contact_click', { contact_method: 'email' });
+    else if (link.hostname === 'www.linkedin.com') track('contact_click', { contact_method: 'linkedin' });
+    else if (link.hostname === 'github.com') track('github_click', { link_url: link.href });
+    else if (link.hostname !== location.hostname) return;
+    else if (/\/cv-json\/$/.test(link.pathname)) track('cv_click', { link_text: link.textContent.trim() });
+    else if ((project = link.pathname.match(/\/portfolio\/([^/]+)\/$/))) track('project_click', { project_name: project[1] });
+  });
+  // Covers the "Print or save as PDF" button and Ctrl+P
+  if (/\/cv-json\/$/.test(location.pathname)) window.addEventListener('beforeprint', function () { track('cv_print'); });
+
   // Button groups where one choice is active: glyph samples and cabin situations
   document.querySelectorAll('.picker, .scenes').forEach(function (group) {
     group.addEventListener('click', function (event) {
